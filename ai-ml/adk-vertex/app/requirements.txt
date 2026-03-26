@@ -12,8 +12,10 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-google-adk[otel-gcp]==1.16.0
+google-adk>=1.17.0
+opentelemetry-instrumentation-google-genai>=0.4b0
 fastapi==0.115.13
 uvicorn==0.34.0
 pydantic==2.11.7
-fsspec[gcs]
+fsspec[gcs]==2025.10.0
+opentelemetry-instrumentation-vertexai>=2.0b0
