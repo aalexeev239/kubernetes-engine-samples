@@ -27,6 +27,21 @@ ALLOWED_ORIGINS = ["http://localhost", "http://localhost:8080", "*"]
 # Set web=True if you intend to serve a web interface, False otherwise
 SERVE_WEB_INTERFACE = True
 
+
+# Debug: Print OpenTelemetry environment variables to verify they are passed
+otel_vars = [
+    "GOOGLE_GENAI_USE_VERTEXAI",
+    "OTEL_SEMCONV_STABILITY_OPT_IN",
+    "OTEL_INSTRUMENTATION_GENAI_UPLOAD_FORMAT",    
+    "OTEL_INSTRUMENTATION_GENAI_COMPLETION_HOOK",
+    "OTEL_INSTRUMENTATION_GENAI_UPLOAD_BASE_PATH",
+]
+print("--- 🦀 OpenTelemetry Environment Variables ---")
+for var in otel_vars:
+    print(f"🦀 {var}: {os.environ.get(var, 'NOT SET')}")
+print("-------------------------------------------")
+
+
 # Call the function to get the FastAPI app instance
 # Ensure the agent directory name ('capital_agent') matches your agent folder
 app: FastAPI = get_fast_api_app(

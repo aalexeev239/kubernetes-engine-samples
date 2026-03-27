@@ -19,7 +19,10 @@ def get_capital_city(country: str) -> str:
   """Retrieves the capital city for a given country."""
   # Replace with actual logic (e.g., API call, database lookup)
   capitals = {"france": "Paris", "japan": "Tokyo", "canada": "Ottawa"}
-  return capitals.get(country.lower(), f"Sorry, I don't know the capital of {country}.")
+  country_lower = country.lower()
+  if country_lower not in capitals:
+      raise ValueError(f"Country not found: '{country}'. Allowed countries are: {', '.join(capitals.keys())}")
+  return capitals[country_lower]
 
 
 capital_agent = LlmAgent(
